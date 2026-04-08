@@ -4,315 +4,784 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>El Arte de Estar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f7f5f0;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --line: #e5e7eb;
-      --accent: #1f3d35;
-      --soft: #dfeae3;
+      --bg:      #f5f0e8;
+      --bg2:     #ede8dc;
+      --card:    #faf7f2;
+      --text:    #2c2820;
+      --muted:   #7a7060;
+      --line:    #ddd6c8;
+      --olive:   #4a5c3a;
+      --olive2:  #3a4a2c;
+      --sand:    #c9b99a;
+      --terracota: #a05c3e;
+      --warm:    #e8ddd0;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
 
     body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: 'DM Sans', sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      overflow-x: hidden;
     }
 
-    .container {
-      width: min(1100px, 92%);
-      margin: 0 auto;
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 48px;
+      background: rgba(245, 240, 232, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
     }
 
-    .hero {
-      padding: 80px 0 50px;
-      background: linear-gradient(to bottom, #e8f1eb, var(--bg));
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
     }
 
-    .badge {
-      display: inline-block;
-      padding: 8px 14px;
-      border: 1px solid #cfd8d3;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.8);
+    /* Placeholder para el logo — reemplazá este div con tu <img> */
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--olive);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      /* Cuando tengas el logo, reemplazá todo este div con:
+         <img src="tu-logo.png" alt="El Arte de Estar" style="width:36px;height:36px"> */
+    }
+
+    .logo-mark svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: #faf7f2;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+    }
+
+    .logo-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
       font-size: 14px;
-      margin-bottom: 18px;
+      font-weight: 300;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
     }
 
-    h1, h2, h3 {
-      margin-top: 0;
-      line-height: 1.2;
+    .nav-links a:hover { color: var(--olive); }
+
+    .nav-cta {
+      background: var(--olive);
+      color: #faf7f2 !important;
+      padding: 10px 22px;
+      border-radius: 100px;
+      font-weight: 400 !important;
+      text-transform: none !important;
+      letter-spacing: 0 !important;
+      font-size: 14px !important;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--olive2) !important; color: #faf7f2 !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 48px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Textura orgánica de fondo */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 70% at 80% 40%, rgba(74, 92, 58, 0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 50% at 15% 70%, rgba(160, 92, 62, 0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* Forma decorativa — círculo grande */
+    .hero-deco {
+      position: absolute;
+      right: -120px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 560px;
+      height: 560px;
+      border-radius: 50%;
+      border: 1px solid rgba(74, 92, 58, 0.15);
+      pointer-events: none;
+    }
+
+    .hero-deco::before {
+      content: '';
+      position: absolute;
+      inset: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(74, 92, 58, 0.1);
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--olive);
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards;
+    }
+
+    .hero-tag::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--olive);
     }
 
     h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(48px, 7vw, 88px);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      max-width: 680px;
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.15s forwards;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--olive);
+    }
+
+    .hero-body {
+      font-size: 17px;
+      font-weight: 300;
+      color: var(--muted);
+      max-width: 500px;
+      line-height: 1.75;
+      margin-bottom: 44px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.3s forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.45s forwards;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 100px;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 400;
+      transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+      letter-spacing: 0.01em;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-olive {
+      background: var(--olive);
+      color: #faf7f2;
+    }
+
+    .btn-olive:hover {
+      background: var(--olive2);
+      box-shadow: 0 8px 24px rgba(74, 92, 58, 0.25);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .btn-ghost:hover {
+      background: var(--warm);
+      border-color: var(--sand);
+    }
+
+    /* ── BADGES ── */
+    .badges {
+      padding: 40px 48px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .badge-item {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px 28px 24px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .badge-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(44, 40, 32, 0.08);
+    }
+
+    .badge-num {
+      font-family: 'Cormorant Garamond', serif;
       font-size: 48px;
-      max-width: 800px;
-      margin-bottom: 20px;
+      font-weight: 300;
+      color: rgba(74, 92, 58, 0.15);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .badge-text {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 80px 48px; }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--sand);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+      max-width: 60px;
     }
 
     h2 {
-      font-size: 34px;
-      margin-bottom: 16px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 300;
+      line-height: 1.15;
+      margin-bottom: 20px;
     }
 
+    h2 em { font-style: italic; color: var(--terracota); }
+
     h3 {
-      font-size: 22px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 400;
       margin-bottom: 10px;
     }
 
     p {
-      margin-top: 0;
+      font-size: 16px;
+      font-weight: 300;
       color: var(--muted);
-      font-size: 18px;
+      line-height: 1.8;
     }
 
-    .hero p {
-      max-width: 760px;
-    }
-
-    .buttons {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-top: 28px;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 14px 22px;
-      border-radius: 16px;
-      text-decoration: none;
-      font-weight: bold;
-      transition: 0.2s ease;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: white;
-    }
-
-    .btn-secondary {
-      background: white;
-      color: var(--text);
-      border: 1px solid var(--line);
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-    }
-
-    .grid-3, .grid-2 {
+    /* ── SOBRE EL PROGRAMA ── */
+    .about-grid {
       display: grid;
-      gap: 20px;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
     }
 
-    .grid-3 {
-      grid-template-columns: repeat(3, 1fr);
-      margin: 24px 0 10px;
-    }
-
-    .grid-2 {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .section {
-      padding: 32px 0;
-    }
-
-    .card {
+    .about-card {
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 24px;
-      padding: 28px;
-    }
-
-    .soft-card {
-      background: #f9fafb;
-      border-radius: 18px;
-      padding: 22px;
-    }
-
-    .label {
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    .dark-box {
-      background: var(--accent);
-      color: white;
-      border-radius: 28px;
       padding: 36px;
     }
 
-    .dark-box p, .dark-box .label {
-      color: #d9e4de;
+    .about-card p {
+      margin-top: 12px;
     }
 
-    .contact {
-      text-align: center;
-      padding: 60px 0 90px;
+    /* ── PILARES ── */
+    .pilares-wrap {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 48px;
+    }
+
+    .pilares-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-top: 36px;
+    }
+
+    .pilar {
+      background: var(--bg);
+      border-radius: 20px;
+      padding: 32px;
+      border-left: 3px solid var(--olive);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .pilar:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(44, 40, 32, 0.07);
+    }
+
+    .pilar-icon {
+      width: 36px;
+      height: 36px;
+      background: rgba(74, 92, 58, 0.1);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .pilar-icon svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--olive);
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ── CÓMO FUNCIONA ── */
+    .como-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .como-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 40px;
     }
 
     ul {
-      padding-left: 20px;
-      margin: 0;
+      list-style: none;
+      margin-top: 20px;
+    }
+
+    li {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      font-size: 15px;
+      font-weight: 300;
       color: var(--muted);
-      font-size: 18px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      line-height: 1.5;
     }
 
-    li + li {
-      margin-top: 10px;
+    li:last-child { border-bottom: none; }
+
+    li::before {
+      content: '';
+      display: block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--olive);
+      flex-shrink: 0;
+      margin-top: 6px;
     }
 
-    @media (max-width: 800px) {
-      h1 {
-        font-size: 36px;
-      }
+    /* ── ENFOQUE (dark) ── */
+    .enfoque {
+      background: var(--olive);
+      color: #faf7f2;
+      border-radius: 28px;
+      padding: 64px 72px;
+      position: relative;
+      overflow: hidden;
+    }
 
-      h2 {
-        font-size: 28px;
-      }
+    .enfoque::before {
+      content: '"';
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 240px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.06);
+      position: absolute;
+      top: -40px;
+      left: 40px;
+      line-height: 1;
+      pointer-events: none;
+    }
 
-      .grid-3, .grid-2 {
-        grid-template-columns: 1fr;
-      }
+    .enfoque .section-label { color: rgba(255,255,255,0.45); }
+    .enfoque .section-label::after { background: rgba(255,255,255,0.2); }
 
-      .hero {
-        padding-top: 60px;
-      }
+    .enfoque h2 {
+      color: #faf7f2;
+      max-width: 600px;
+    }
+
+    .enfoque h2 em { color: #c9dbb5; }
+
+    .enfoque p {
+      color: rgba(250, 247, 242, 0.7);
+      max-width: 540px;
+      margin-top: 16px;
+    }
+
+    /* ── CONTACTO ── */
+    .contacto {
+      text-align: center;
+      padding: 100px 48px;
+    }
+
+    .contacto h2 { margin-bottom: 16px; }
+
+    .contacto p {
+      max-width: 480px;
+      margin: 0 auto 40px;
+    }
+
+    .contacto-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 32px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--sand);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 860px) {
+      nav { padding: 18px 24px; }
+      .nav-links { display: none; }
+      .hero { padding: 100px 24px 60px; }
+      .hero-deco { display: none; }
+      section { padding: 60px 24px; }
+      .badges { padding: 24px; }
+      .badges-grid { grid-template-columns: 1fr; }
+      .about-grid, .como-grid, .pilares-grid { grid-template-columns: 1fr; }
+      .enfoque { padding: 44px 32px; }
+      .contacto { padding: 60px 24px; }
+      footer { padding: 24px; flex-direction: column; gap: 8px; text-align: center; }
     }
   </style>
 </head>
 <body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">
+    <img src="logo.png" style="height:60px; display:block;"/>
+<span class="logo-name">El Arte de Estar</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#programa">El programa</a></li>
+      <li><a href="#pilares">Los pilares</a></li>
+      <li><a href="#contacto" class="nav-cta">Comenzar</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
   <section class="hero">
-    <div class="container">
-      <div class="badge">El Arte de Estar</div>
-      <h1>Un programa de seguimiento para volver a vos.</h1>
-      <p>
-        Un proceso de 1 mes para desarrollar presencia, regular emociones, construir hábitos
-        conscientes y empezar a tomar decisiones más alineadas con tu bienestar interno.
+    <div class="hero-deco"></div>
+    <div class="hero-inner">
+      <div class="hero-tag">Programa de seguimiento</div>
+      <h1>Un camino para volver a <em>vos mismo.</em></h1>
+      <p class="hero-body">
+        Un proceso de 1 mes para desarrollar presencia, regular emociones,
+        construir hábitos conscientes y tomar decisiones más alineadas
+        con tu bienestar interno.
       </p>
-      <div class="buttons">
-        <a href="#programa" class="btn btn-primary">Ver el programa</a>
-        <a href="#contacto" class="btn btn-secondary">Contactarme</a>
+      <div class="hero-actions">
+        <a href="#programa" class="btn btn-olive">Ver el programa</a>
+        <a href="#contacto" class="btn btn-ghost">Contactarme</a>
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container grid-3">
-      <div class="card"><strong>Proceso simple y progresivo</strong></div>
-      <div class="card"><strong>Basado en experiencia real + herramientas prácticas</strong></div>
-      <div class="card"><strong>Enfoque humano, consciente y cercano</strong></div>
-    </div>
-  </section>
-
-  <section class="section" id="programa">
-    <div class="container grid-2">
-      <div>
-        <div class="label">Sobre el programa</div>
-        <h2>¿Qué busca este acompañamiento?</h2>
-        <p>
-          Ayudarte a desarrollar una relación más consciente con tu mente, tus emociones y tus hábitos,
-          para que puedas sentirte más presente, menos atrapado por la inercia mental y más alineado con vos mismo.
-        </p>
+  <!-- BADGES -->
+  <div class="badges">
+    <div class="badges-grid">
+      <div class="badge-item reveal">
+        <div class="badge-num">01</div>
+        <div class="badge-text">Proceso simple y progresivo, a tu ritmo</div>
       </div>
-      <div class="card">
-        <h3>Objetivo final</h3>
-        <p>
-          Que la persona aprenda a observarse, sostener mejor lo que siente, construir hábitos que acompañen su bienestar
-          y encontrar una dirección más auténtica para su vida.
-        </p>
+      <div class="badge-item reveal" style="transition-delay:0.1s">
+        <div class="badge-num">02</div>
+        <div class="badge-text">Herramientas prácticas con base en experiencia real</div>
+      </div>
+      <div class="badge-item reveal" style="transition-delay:0.2s">
+        <div class="badge-num">03</div>
+        <div class="badge-text">Enfoque humano, consciente y cercano</div>
       </div>
     </div>
-  </section>
+  </div>
 
-  <section class="section">
-    <div class="container card">
-      <div class="label">Los 4 pilares</div>
-      <div class="grid-2">
-        <div class="soft-card">
-          <h3>Observación de la mente</h3>
-          <p>Aprender a reconocer pensamientos automáticos, patrones y formas de reaccionar para salir del piloto automático.</p>
-        </div>
-        <div class="soft-card">
-          <h3>Gestión emocional</h3>
-          <p>Entender ansiedad, miedo e inseguridad, usando herramientas como la respiración para responder con más consciencia.</p>
-        </div>
-        <div class="soft-card">
-          <h3>Hábitos de consciencia</h3>
-          <p>Incorporar prácticas simples y sostenibles como journaling, meditación, pausas conscientes y pequeños desafíos diarios.</p>
-        </div>
-        <div class="soft-card">
-          <h3>Dirección personal</h3>
-          <p>Tomar decisiones más alineadas con tu bienestar, tu energía y la vida que realmente querés construir.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container grid-2">
-      <div class="card">
-        <div class="label">Cómo funciona</div>
-        <h2>Un seguimiento de 1 mes</h2>
-        <ul>
-          <li>1 encuentro semanal de seguimiento</li>
-          <li>Prácticas simples para aplicar durante la semana</li>
-          <li>Sistema de observación diaria y reflexión semanal</li>
-          <li>Acompañamiento progresivo </li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="label">Para quién es</div>
-        <h2>Personas abiertas al cambio</h2>
-        <ul>
-          <li>Personas que sienten que algo en su vida no termina de encajar</li>
-          <li>Quienes lograron cosas por fuera, pero no se sienten plenos</li>
-          <li>Personas en momentos de cambio, búsqueda o transición</li>
-          <li>Quienes quieren desarrollar más consciencia, calma y dirección interna</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
+  <!-- SOBRE EL PROGRAMA -->
+  <section id="programa">
     <div class="container">
-      <div class="dark-box">
-        <div class="label">Enfoque</div>
-        <h2>No se trata de cambiar tu vida de golpe.</h2>
+      <div class="about-grid">
+        <div class="reveal">
+          <div class="section-label">Sobre el programa</div>
+          <h2>¿Qué busca este <em>acompañamiento?</em></h2>
+          <p>
+            Ayudarte a desarrollar una relación más consciente con tu mente,
+            tus emociones y tus hábitos, para que puedas sentirte más presente,
+            menos atrapado por la inercia mental y más alineado con vos mismo.
+          </p>
+        </div>
+        <div class="about-card reveal" style="transition-delay:0.15s">
+          <div class="section-label">Objetivo final</div>
+          <h3>Una base más sólida</h3>
+          <p>
+            Que aprendas a observarte, sostener mejor lo que sentís, construir hábitos
+            que acompañen tu bienestar y encontrar una dirección más auténtica para tu vida.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILARES -->
+  <section id="pilares" style="background: var(--bg2);">
+    <div class="container">
+      <div class="pilares-wrap reveal">
+        <div class="section-label">Los 4 pilares</div>
+        <h2>En qué trabajamos <em>juntos</em></h2>
+        <div class="pilares-grid">
+
+          <div class="pilar">
+            <div class="pilar-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10"/><path d="M12 8v4l3 3"/></svg>
+            </div>
+            <h3>Observación de la mente</h3>
+            <p>Aprender a reconocer pensamientos automáticos, patrones y formas de reaccionar para salir del piloto automático.</p>
+          </div>
+
+          <div class="pilar">
+            <div class="pilar-icon">
+              <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <h3>Gestión emocional</h3>
+            <p>Entender ansiedad, miedo e inseguridad, usando herramientas como la respiración para responder con más consciencia.</p>
+          </div>
+
+          <div class="pilar">
+            <div class="pilar-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 22V12M12 12C12 7 8 4 3 3c0 5 3 9 9 9M12 12c0-5 4-8 9-9-1 5-3 9-9 9"/></svg>
+            </div>
+            <h3>Hábitos de consciencia</h3>
+            <p>Incorporar prácticas simples y sostenibles: journaling, meditación, pausas conscientes y pequeños desafíos diarios.</p>
+          </div>
+
+          <div class="pilar">
+            <div class="pilar-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 6.5L22 10l-5 4.5 1.18 7L12 18l-6.18 3.5L7 14.5 2 10l7-1.5z"/></svg>
+            </div>
+            <h3>Dirección personal</h3>
+            <p>Tomar decisiones más alineadas con tu bienestar, tu energía y la vida que realmente querés construir.</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO FUNCIONA / PARA QUIÉN -->
+  <section>
+    <div class="container">
+      <div class="como-grid">
+        <div class="como-card reveal">
+          <div class="section-label">Cómo funciona</div>
+          <h2 style="font-size:32px;">Un seguimiento<br>de <em>1 mes</em></h2>
+          <ul>
+            <li>1 encuentro semanal de seguimiento</li>
+            <li>Prácticas simples para aplicar durante la semana</li>
+            <li>Sistema de observación diaria y reflexión semanal</li>
+            <li>Acompañamiento progresivo, sin presión ni exigencia extrema</li>
+          </ul>
+        </div>
+        <div class="como-card reveal" style="transition-delay:0.15s">
+          <div class="section-label">Para quién es</div>
+          <h2 style="font-size:32px;">Personas abiertas<br>al <em>cambio</em></h2>
+          <ul>
+            <li>Quienes sienten que algo en su vida no les termina de cerrar</li>
+            <li>Quienes lograron cosas por fuera, pero no se sienten plenos</li>
+            <li>Personas en momentos de cambio, búsqueda o transición</li>
+            <li>Quienes quieren más consciencia, calma y dirección interna</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENFOQUE -->
+  <section style="padding-top: 0;">
+    <div class="container">
+      <div class="enfoque reveal">
+        <div class="section-label">Enfoque</div>
+        <h2>No se trata de cambiar tu vida <em>de golpe.</em></h2>
         <p>
-          Se trata de empezar a observarte, regularte mejor, construir una base más consciente
-          y dejar de vivir únicamente desde la reacción, el miedo o la exigencia.
+          Se trata de empezar a observarte, regularte mejor, construir una base
+          más consciente y dejar de vivir únicamente desde la reacción, el miedo o la exigencia.
         </p>
       </div>
     </div>
   </section>
 
-  <section class="contact" id="contacto">
+  <!-- CONTACTO -->
+  <section class="contacto" id="contacto">
     <div class="container">
-      <div class="label">Contacto</div>
-      <h2>¿Te gustaría conocer más?</h2>
-      <p>
-        Este espacio está pensado para quienes quieren empezar un proceso de mayor presencia,
-        claridad interna y bienestar real.
-      </p>
-      <div class="buttons" style="justify-content: center;">
-        <a href="https://instagram.com/tuusuario" class="btn btn-primary">Instagram</a>
-        <a href="mailto:tucorreo@email.com" class="btn btn-secondary">Email</a>
+      <div class="reveal">
+        <div class="section-label" style="justify-content:center;">Contacto</div>
+        <h2>¿Te gustaría<br>conocer <em>más?</em></h2>
+        <p>
+          Este espacio está pensado para quienes quieren empezar un proceso
+          de mayor presencia, claridad interna y bienestar real.
+        </p>
+        <div class="contacto-actions">
+         <a href="https://www.instagram.com/joaco_romera/" class="btn btn-olive">
+    Instagram
+  </a>
+
+  <a href="https://wa.me/61424152703?text=Hola%20quiero%20saber%20más%20sobre%20El%20Arte%20de%20Estar"
+     class="btn btn-ghost">
+    Hablar conmigo</a>
+        </div>
       </div>
     </div>
   </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-brand">El Arte de Estar</span>
+    <span class="footer-copy">© 2025 · Todos los derechos reservados</span>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver(
+      entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
 </body>
 </html>
