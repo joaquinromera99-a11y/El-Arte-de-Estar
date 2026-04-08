@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Arte de Estar</title>
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --accent: #1f3d35;
+      --soft: #dfeae3;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+    }
+
+    .hero {
+      padding: 80px 0 50px;
+      background: linear-gradient(to bottom, #e8f1eb, var(--bg));
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 14px;
+      border: 1px solid #cfd8d3;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.8);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    h1, h2, h3 {
+      margin-top: 0;
+      line-height: 1.2;
+    }
+
+    h1 {
+      font-size: 48px;
+      max-width: 800px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 34px;
+      margin-bottom: 16px;
+    }
+
+    h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin-top: 0;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .hero p {
+      max-width: 760px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 22px;
+      border-radius: 16px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .grid-3, .grid-2 {
+      display: grid;
+      gap: 20px;
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, 1fr);
+      margin: 24px 0 10px;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .section {
+      padding: 32px 0;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 28px;
+    }
+
+    .soft-card {
+      background: #f9fafb;
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .label {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .dark-box {
+      background: var(--accent);
+      color: white;
+      border-radius: 28px;
+      padding: 36px;
+    }
+
+    .dark-box p, .dark-box .label {
+      color: #d9e4de;
+    }
+
+    .contact {
+      text-align: center;
+      padding: 60px 0 90px;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    li + li {
+      margin-top: 10px;
+    }
+
+    @media (max-width: 800px) {
+      h1 {
+        font-size: 36px;
+      }
+
+      h2 {
+        font-size: 28px;
+      }
+
+      .grid-3, .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 60px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="container">
+      <div class="badge">El Arte de Estar</div>
+      <h1>Un programa de seguimiento para volver a vos.</h1>
+      <p>
+        Un proceso de 1 mes para desarrollar presencia, regular emociones, construir hábitos
+        conscientes y empezar a tomar decisiones más alineadas con tu bienestar interno.
+      </p>
+      <div class="buttons">
+        <a href="#programa" class="btn btn-primary">Ver el programa</a>
+        <a href="#contacto" class="btn btn-secondary">Contactarme</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid-3">
+      <div class="card"><strong>Proceso simple y progresivo</strong></div>
+      <div class="card"><strong>Basado en experiencia real + herramientas prácticas</strong></div>
+      <div class="card"><strong>Enfoque humano, consciente y cercano</strong></div>
+    </div>
+  </section>
+
+  <section class="section" id="programa">
+    <div class="container grid-2">
+      <div>
+        <div class="label">Sobre el programa</div>
+        <h2>¿Qué busca este acompañamiento?</h2>
+        <p>
+          Ayudarte a desarrollar una relación más consciente con tu mente, tus emociones y tus hábitos,
+          para que puedas sentirte más presente, menos atrapado por la inercia mental y más alineado con vos mismo.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Objetivo final</h3>
+        <p>
+          Que la persona aprenda a observarse, sostener mejor lo que siente, construir hábitos que acompañen su bienestar
+          y encontrar una dirección más auténtica para su vida.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container card">
+      <div class="label">Los 4 pilares</div>
+      <div class="grid-2">
+        <div class="soft-card">
+          <h3>Observación de la mente</h3>
+          <p>Aprender a reconocer pensamientos automáticos, patrones y formas de reaccionar para salir del piloto automático.</p>
+        </div>
+        <div class="soft-card">
+          <h3>Gestión emocional</h3>
+          <p>Entender ansiedad, miedo e inseguridad, usando herramientas como la respiración para responder con más consciencia.</p>
+        </div>
+        <div class="soft-card">
+          <h3>Hábitos de consciencia</h3>
+          <p>Incorporar prácticas simples y sostenibles como journaling, meditación, pausas conscientes y pequeños desafíos diarios.</p>
+        </div>
+        <div class="soft-card">
+          <h3>Dirección personal</h3>
+          <p>Tomar decisiones más alineadas con tu bienestar, tu energía y la vida que realmente querés construir.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid-2">
+      <div class="card">
+        <div class="label">Cómo funciona</div>
+        <h2>Un seguimiento de 1 mes</h2>
+        <ul>
+          <li>1 encuentro semanal de seguimiento</li>
+          <li>Prácticas simples para aplicar durante la semana</li>
+          <li>Sistema de observación diaria y reflexión semanal</li>
+          <li>Acompañamiento progresivo, sin presión ni exigencia extrema</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="label">Para quién es</div>
+        <h2>Personas abiertas al cambio</h2>
+        <ul>
+          <li>Personas que sienten que algo en su vida no termina de encajar</li>
+          <li>Quienes lograron cosas por fuera, pero no se sienten plenamente en paz</li>
+          <li>Personas en momentos de cambio, búsqueda o transición</li>
+          <li>Quienes quieren desarrollar más consciencia, calma y dirección interna</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="dark-box">
+        <div class="label">Enfoque</div>
+        <h2>No se trata de cambiar tu vida de golpe.</h2>
+        <p>
+          Se trata de empezar a observarte, regularte mejor, construir una base más consciente
+          y dejar de vivir únicamente desde la reacción, el miedo o la exigencia.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contacto">
+    <div class="container">
+      <div class="label">Contacto</div>
+      <h2>¿Te gustaría conocer más?</h2>
+      <p>
+        Este espacio está pensado para quienes quieren empezar un proceso de mayor presencia,
+        claridad interna y bienestar real.
+      </p>
+      <div class="buttons" style="justify-content: center;">
+        <a href="https://instagram.com/tuusuario" class="btn btn-primary">Instagram</a>
+        <a href="mailto:tucorreo@email.com" class="btn btn-secondary">Email</a>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
